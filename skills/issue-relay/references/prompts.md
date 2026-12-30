@@ -47,6 +47,7 @@ CHECKS 填已核对的仓库命令和适用条件。
 ## 首次正式审查
 
 ```text
+按 issue-review 的「审查范围锁定与低概率问题」分级。罕见、轻微、易恢复且不违反明确要求的问题只记建议，不因概率低放过严重后果。复审不得无新证据推翻已通过项。
 使用 issue-review 独立首审。BASE: {BASE}，HEAD: {HEAD}，ROUND: {ROUND}，OUT: {OUT}
 从原始基线逐票核对本范围全部验收项、回归与越界。逐条复现阻断，跑相关测试，仅写 OUT。报告首行按契约给出结论，回复报告路径和版本。
 ```
@@ -65,6 +66,7 @@ REPORT 是失败记录绝对路径。首次修复新会话，后续恢复同一�
 ## 增量复审
 
 ```text
+按 issue-review 的「审查范围锁定与低概率问题」分级。罕见、轻微、易恢复且不违反明确要求的问题只记建议，不因概率低放过严重后果。复审不得无新证据推翻已通过项。
 使用 issue-review 独立复审。BASE: {BASE}，HEAD: {HEAD}，ROUND: {ROUND}，OUT: {OUT}
 PREV_REVIEW: {PREV_REVIEW}
 PREV_HEAD: {PREV_HEAD}
