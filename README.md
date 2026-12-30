@@ -26,3 +26,18 @@ python3 "$HOME/agent-skills/install.py" --update --clients claude omp --skills i
 可选客户端 claude、omp、gemini、codex。省略 --skills 安装全部。默认目录依次为 ~/.claude/skills、~/.omp/agent/skills、~/.gemini/config/skills、~/.codex/skills。Codex 支持 CODEX_HOME。
 
 已有同源链接会跳过，其他同名路径会中止安装。已有私人版本的机器保留原来源，按需只选缺少的技能。不要移动已链接的仓库。更新前检查 origin 来源和变更，保留本地修改时更新会停止。新会话中检查技能是否可见。
+
+## 新机配置
+
+建议把 issue-relay 和 issue-review 装到同一客户端。前者负责调度，后者在独立会话审查。若分开安装，向审查会话提供本仓库的 [审查入口](skills/issue-review/SKILL.md) 和 [报告模板](skills/issue-review/references/report.md)。日报派发与单项验证可以单独选装，沿用原有目录。
+
+默认按 [手动交接](skills/issue-relay/references/runtime.md) 工作，无需专用启动器。监工读取 JSON，安装器只管理软链。要调整路径、并发、轮数或各角色工具、模型、强度，可在安装后复制示例再编辑。本地设置保留在检出目录外，以下命令不覆盖已有配置。
+
+```sh
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/issue-relay"
+mkdir -p "$cfg" && cp -n "$HOME/agent-skills/skills/issue-relay/assets/config.example.json" "$cfg/config.json"
+```
+
+仅填写本地已安装且验证过的工具，服务凭据留在客户端。配置不能授权派发、收费、合并或部署。手动模式可直接复制 [八步提示词与示例](skills/issue-relay/references/prompts.md)，按 [工作树流程](skills/issue-relay/references/parallel-worktrees.md) 执行。没有独立会话时不要让实现者自审。
+
+例如「按当前需求 issues 推进，先列缺少的授权，逐票汇报，整体通过后等我批准合并」。中断后说「继续推进」，提供原需求路径。旧版链接使用上面的更新命令即可，缺失日志字段先从 Git 和原会话补证。此版本不附带私有启动器、看板连接或数据库环境。
