@@ -2,7 +2,7 @@
   "worktrees": "~/.local/share/issue-relay/worktrees",
   "runs": "~/.local/state/issue-relay/runs",
   "parallel": 3,
-  "rounds": 3,
+  "rounds": 5,
   "development": {"tool": "manual", "model": "default", "effort": "default"},
   "repair": {"tool": "manual", "model": "default", "effort": "default"},
   "review": {"tool": "manual", "model": "default", "effort": "default"}

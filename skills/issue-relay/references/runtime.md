@@ -2,7 +2,7 @@
 
 ## 读取配置
 
-监工先读 [默认 JSON](../assets/config.example.json)，再读 `$XDG_CONFIG_HOME/issue-relay/config.json`（未设置时用 `~/.config/issue-relay/config.json`）。本地文件可只列覆盖键，按字段递归覆盖；目录展开当前用户的 ~，转绝对路径，按仓库和需求隔离。parallel、rounds 是正整数，仅作新任务默认值。格式或字段不明先说明，不猜。配置只描述机器能力，不能授予动作、扩大预算、改写在途任务或存凭据。安装器不解析配置。
+监工先读 [默认 JSON](../assets/config.example.json)，再读 `$XDG_CONFIG_HOME/issue-relay/config.json`（未设置时用 `~/.config/issue-relay/config.json`）。本地文件可只列覆盖键，按字段递归覆盖；目录展开当前用户的 ~，转绝对路径，按仓库和需求隔离。parallel、rounds 是正整数，仅作新任务默认值。未配置 rounds 时回退到 5（含首轮）。当前明确指令优先，续跑沿用日志中的上限和轮次，不按新默认值重置。格式或字段不明先说明，不猜。配置只描述机器能力，不能授予动作、扩大预算、改写在途任务或存凭据。安装器不解析配置。
 
 development 用于实现、合入、验证、合并与清理，repair 用于修复，review 用于审查。manual 表示在指定工作树打开独立会话，粘贴填好的提示词，保留实际会话 ID、结束状态与回复。default 沿用已核实的客户端默认值。没有进程退出码时记录「手动」，用执行者明确完成回执、实际测试退出码和 Git 证据替代，不虚构退出码。
 

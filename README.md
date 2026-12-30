@@ -31,7 +31,7 @@ python3 "$HOME/agent-skills/install.py" --update --clients claude omp --skills i
 
 建议把 issue-relay 和 issue-review 装到同一客户端。前者负责调度，后者在独立会话审查。若分开安装，向审查会话提供本仓库的 [审查入口](skills/issue-review/SKILL.md) 和 [报告模板](skills/issue-review/references/report.md)。日报派发与单项验证可以单独选装，沿用原有目录。
 
-默认按 [手动交接](skills/issue-relay/references/runtime.md) 工作，无需专用启动器。监工读取 JSON，安装器只管理软链。要调整路径、并发、轮数或各角色工具、模型、强度，可在安装后复制示例再编辑。本地设置保留在检出目录外，以下命令不覆盖已有配置。
+默认按 [手动交接](skills/issue-relay/references/runtime.md) 工作，无需专用启动器。监工读取 JSON，安装器只管理软链。新任务默认审查 5 轮（含首轮），通过即停，第 5 轮仍未通过则暂停。可用 `rounds` 覆盖，续跑保留原上限和轮次。要调整路径、并发、轮数或各角色工具、模型、强度，可在安装后复制示例再编辑。本地设置保留在检出目录外，以下命令不覆盖已有配置。
 
 ```sh
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}/issue-relay"
